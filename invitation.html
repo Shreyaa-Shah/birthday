@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're Invited</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap');
+
+  :root{
+    --ink: #10121c;
+    --ink-2: #191227;
+    --plum: #2a1c33;
+    --gold: #c9a667;
+    --gold-soft: #a98a52;
+    --ivory: #f4ecdd;
+    --ivory-dim: #cfc4ae;
+    --rose: #8a2f3c;
+    --rose-light: #b5495a;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html,body{
+    height:100%;
+    background: var(--ink);
+    color: var(--ivory);
+    font-family:'Jost', sans-serif;
+    overflow:hidden;
+  }
+
+  .stage{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 50% 20%, #211a30 0%, var(--ink) 55%, #0a0b12 100%);
+  }
+
+  /* ---------- ambient stars ---------- */
+  .stars{ position:absolute; inset:0; }
+  .star{
+    position:absolute;
+    width:2px; height:2px;
+    background: var(--ivory);
+    border-radius:50%;
+    opacity:.5;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:.15; }
+    50%{ opacity:.8; }
+  }
+
+  /* ================= SCREEN 1: COVER ================= */
+  .screen{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    transition: opacity .9s ease, transform .9s ease, visibility .9s;
+  }
+  .screen.hidden{
+    opacity:0;
+    pointer-events:none;
+    visibility:hidden;
+  }
+
+  #cover .cover-inner{
+    text-align:center;
+    padding: 0 24px;
+  }
+
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    font-weight:400;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    font-size:11px;
+    color: var(--gold);
+    margin-bottom: 22px;
+    opacity:0;
+    animation: fadeUp 1s ease forwards .3s;
+  }
+
+  .cover-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size: clamp(42px, 9vw, 92px);
+    line-height:1.05;
+    color: var(--ivory);
+    opacity:0;
+    animation: fadeUp 1.1s ease forwards .55s;
+  }
+  .cover-title em{
+    font-style:italic;
+    color: var(--gold);
+    font-weight:500;
+  }
+
+  .cover-sub{
+    margin-top:20px;
+    font-size:14px;
+    letter-spacing:.08em;
+    color: var(--ivory-dim);
+    opacity:0;
+    animation: fadeUp 1s ease forwards .85s;
+  }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform: translateY(16px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .flame-row{
+    margin-top:44px;
+    display:flex; justify-content:center; gap:18px;
+    opacity:0;
+    animation: fadeUp 1s ease forwards 1.1s;
+  }
+  .candle{
+    width:2px; height:34px;
+    background: linear-gradient(to bottom, transparent, var(--gold-soft));
+    position:relative;
+  }
+  .candle::after{
+    content:'';
+    position:absolute; top:-9px; left:50%;
+    width:6px; height:10px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle at 50% 30%, #fff3c4, var(--gold) 60%, transparent 80%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 2.6s ease-in-out infinite;
+  }
+  .candle:nth-child(2)::after{ animation-delay:.4s; }
+  .candle:nth-child(3)::after{ animation-delay:.9s; }
+  @keyframes flicker{
+    0%,100%{ transform: translateX(-50%) scaleY(1); opacity:1; }
+    50%{ transform: translateX(-50%) scaleY(.82) rotate(2deg); opacity:.85; }
+  }
+
+  .cover-hint{
+    margin-top:56px;
+    font-size:11px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color: var(--gold-soft);
+    cursor:pointer;
+    opacity:0;
+    animation: fadeUp 1s ease forwards 1.4s;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition: color .3s ease, letter-spacing .3s ease;
+  }
+  .cover-hint:hover{ color: var(--gold); letter-spacing:.3em; }
+  .cover-hint .arrow{ transition: transform .3s ease; }
+  .cover-hint:hover .arrow{ transform: translateX(4px); }
+
+  /* ================= SCREEN 2: ENVELOPE ================= */
+  #envelope-screen .env-wrap{
+    text-align:center;
+  }
+
+  .env-caption{
+    font-family:'Jost';
+    font-size:11px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color: var(--ivory-dim);
+    margin-bottom: 34px;
+    opacity:.75;
+  }
+
+  .envelope{
+    position:relative;
+    width: min(340px, 78vw);
+    height: 230px;
+    margin: 0 auto;
+    cursor:pointer;
+  }
+
+  .env-body{
+    position:absolute;
+    inset:0;
+    background: linear-gradient(160deg, #efe3cd, #e3d3b3 55%, #d9c49b);
+    border-radius:3px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.65), 0 0 0 1px rgba(0,0,0,.08);
+  }
+
+  .env-shadow-fold{
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, transparent 49%, rgba(0,0,0,.08) 50%, transparent 51%),
+                linear-gradient(-135deg, transparent 49%, rgba(0,0,0,.08) 50%, transparent 51%);
+  }
+
+  .env-flap{
+    position:absolute;
+    top:0; left:0; right:0;
+    height:118px;
+    background: linear-gradient(160deg, #e6d7b8, #d7c19a);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform .8s cubic-bezier(.6,.05,.2,1);
+    box-shadow: 0 2px 10px rgba(0,0,0,.15) inset;
+    z-index:5;
+  }
+
+  .seal{
+    position:absolute;
+    top: 84px; left:50%;
+    transform: translateX(-50%);
+    width:46px; height:46px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, var(--rose-light), var(--rose) 65%, #5e1c26);
+    box-shadow: 0 6px 14px rgba(0,0,0,.4), inset 0 -3px 6px rgba(0,0,0,.35), inset 0 3px 4px rgba(255,255,255,.15);
+    z-index:6;
+    display:flex; align-items:center; justify-content:center;
+    transition: transform .4s ease, opacity .4s ease;
+  }
+  .seal span{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:19px;
+    color: rgba(255,235,220,.9);
+  }
+
+  .letter-inside{
+    position:absolute;
+    left:8%; right:8%;
+    bottom:10px;
+    height:190px;
+    background: linear-gradient(180deg, #fbf7ee, #f2ead7);
+    border-radius:2px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,.15);
+    transform: translateY(6px);
+    transition: transform .7s cubic-bezier(.2,.7,.3,1) .15s;
+    z-index:3;
+  }
+
+  .envelope.open .env-flap{ transform: rotateX(180deg); }
+  .envelope.open .seal{ opacity:0; transform: translateX(-50%) scale(.6); }
+  .envelope.open .letter-inside{ transform: translateY(-64px); }
+
+  .env-tap{
+    margin-top:30px;
+    font-size:11px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color: var(--gold-soft);
+    opacity:.85;
+  }
+
+  /* ================= SCREEN 3: LETTER ================= */
+  #letter-screen{
+    padding: 32px 20px;
+  }
+
+  .paper{
+    position:relative;
+    width:min(560px, 92vw);
+    max-height: 88vh;
+    overflow-y:auto;
+    background: linear-gradient(180deg, #fbf7ee, #f4ecda);
+    color:#2b2320;
+    border-radius:2px;
+    padding: clamp(32px, 6vw, 64px) clamp(28px, 7vw, 68px);
+    box-shadow: 0 40px 90px -30px rgba(0,0,0,.7);
+  }
+
+  .paper::before{
+    content:'';
+    position:absolute; inset:14px;
+    border: 1px solid rgba(138,47,60,.25);
+    pointer-events:none;
+  }
+
+  .paper-eyebrow{
+    font-size:10.5px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color: var(--rose);
+    text-align:center;
+    margin-bottom:10px;
+  }
+
+  .paper-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size: clamp(26px, 4.6vw, 36px);
+    text-align:center;
+    line-height:1.25;
+    color:#241b17;
+    margin-bottom: 6px;
+  }
+  .paper-title em{ font-style:italic; color: var(--rose); }
+
+  .paper-lede{
+    text-align:center;
+    font-size:14px;
+    color:#5b4f45;
+    line-height:1.7;
+    max-width:38ch;
+    margin: 18px auto 34px;
+  }
+
+  .divider{
+    width:60px; height:1px;
+    background: var(--rose);
+    opacity:.4;
+    margin: 0 auto 34px;
+  }
+
+  .events{
+    display:flex;
+    flex-direction:column;
+    gap: 22px;
+  }
+
+  .event{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    padding: 18px 20px;
+    background: rgba(138,47,60,.05);
+    border-left: 2px solid var(--rose);
+  }
+
+  .event-icon{
+    flex:none;
+    width:34px; height:34px;
+    border-radius:50%;
+    background: #fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 2px 6px rgba(0,0,0,.12);
+    margin-top:2px;
+  }
+  .event-icon svg{ width:17px; height:17px; }
+
+  .event-when{
+    font-size:10.5px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color: var(--rose);
+    margin-bottom:5px;
+  }
+
+  .event-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size: clamp(19px, 3vw, 23px);
+    color:#241b17;
+    margin-bottom:3px;
+  }
+
+  .event-detail{
+    font-size:13px;
+    color:#5b4f45;
+    line-height:1.5;
+  }
+
+  .paper-close{
+    text-align:center;
+    margin-top: 38px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:16px;
+    color:#5b4f45;
+  }
+
+  .paper-signoff{
+    text-align:center;
+    margin-top:6px;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color: var(--rose);
+  }
+
+  @media (max-width:420px){
+    .event{ padding:14px 14px; gap:12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="stars" id="stars"></div>
+
+  <!-- SCREEN 1 -->
+  <div class="screen" id="cover">
+    <div class="cover-inner">
+      <div class="eyebrow">A little something for you</div>
+      <h1 class="cover-title">Happy Birthday,<br><em>Kashif</em></h1>
+      <p class="cover-sub">I've been planning something for you.</p>
+      <div class="flame-row">
+        <div class="candle"></div>
+        <div class="candle"></div>
+        <div class="candle"></div>
+      </div>
+      <div class="cover-hint" id="toEnvelope">Open your invitation <span class="arrow">&rarr;</span></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div class="screen hidden" id="envelope-screen">
+    <div class="env-wrap">
+      <div class="env-caption">Sealed, just for you</div>
+      <div class="envelope" id="envelope">
+        <div class="letter-inside"></div>
+        <div class="env-body"></div>
+        <div class="env-shadow-fold"></div>
+        <div class="env-flap"></div>
+        <div class="seal"><span>C</span></div>
+      </div>
+      <div class="env-tap">Tap the seal to open</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div class="screen hidden" id="letter-screen">
+    <div class="paper">
+      <div class="paper-eyebrow">You Are Cordially Invited</div>
+      <h2 class="paper-title">Two Nights, <em>One Birthday</em></h2>
+      <p class="paper-lede">No hints, no spoilers — just show up looking lovely. I'll take care of the rest.</p>
+      <div class="divider"></div>
+
+      <div class="events">
+        <div class="event">
+          <div class="event-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="#8a2f3c" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="event-when">Saturday &middot; 11:00 PM</div>
+            <div class="event-title">Chaarvi Niwas</div>
+            <div class="event-detail">The night begins here. Look sharp, it's going to be a good one.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 3v7a2 2 0 0 0 2 2v9M6 3v9M9 3v7M12 3v18" stroke="#8a2f3c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 3c-1.5 2-1.5 6 0 8v10" stroke="#8a2f3c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="event-when">Sunday &middot; 6:00 PM</div>
+            <div class="event-title">Beige Restaurant, Marathahalli</div>
+            <div class="event-detail">Birthday dinner, just the two of us. Come hungry.</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="paper-close">Save the dates. I've got everything else covered.</p>
+      <p class="paper-signoff">With love, always</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // stars
+  const starsEl = document.getElementById('stars');
+  for(let i=0;i<60;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*100+'%';
+    s.style.animationDelay = (Math.random()*4)+'s';
+    const size = Math.random()*1.6+1;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    starsEl.appendChild(s);
+  }
+
+  const cover = document.getElementById('cover');
+  const envScreen = document.getElementById('envelope-screen');
+  const letterScreen = document.getElementById('letter-screen');
+  const envelope = document.getElementById('envelope');
+
+  document.getElementById('toEnvelope').addEventListener('click', ()=>{
+    cover.classList.add('hidden');
+    envScreen.classList.remove('hidden');
+  });
+
+  envelope.addEventListener('click', ()=>{
+    if(envelope.classList.contains('open')) return;
+    envelope.classList.add('open');
+    setTimeout(()=>{
+      envScreen.classList.add('hidden');
+      letterScreen.classList.remove('hidden');
+    }, 900);
+  });
+</script>
+
+</body>
+</html>
